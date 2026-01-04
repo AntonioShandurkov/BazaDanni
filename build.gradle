@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'bg.antonioshandurkov'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Hibernate ORM (JPA provider)
+    implementation 'org.hibernate.orm:hibernate-core:6.6.1.Final'
+
+    // JPA API (interfaces/annotations)
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+
+    // Validation
+    implementation 'jakarta.validation:jakarta.validation-api:3.1.0'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+
+    // MySQL driver
+    runtimeOnly 'com.mysql:mysql-connector-j:8.4.0'
+
+    // Connection pool
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-simple:2.0.13'
+
+    // Tests
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+}
+
+application {
+    mainClass = 'bg.antonioshandurkov.Main'
+}
+
+test {
+    useJUnitPlatform()
+}
